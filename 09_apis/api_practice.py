@@ -14,5 +14,5 @@ try:
     print("Task title:", todo["title"])
     print("Completed:", todo["completed"])
 
-except requests.exception.RequestException as error:
+except requests.exceptions.RequestException as error:
     print("Something went wrong:", error)
