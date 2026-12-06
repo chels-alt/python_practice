@@ -1,6 +1,18 @@
 import requests
 
-response = requests.get("https://jsonplaceholder.typicode.com/todos/1")
+try:
 
-print("Status code:", response.status_code)
-print("Response:", response.json()) 
+    response = requests.get("https://jsonplaceholder.typicode.com/todos/1",
+        timeout=10
+    )
+
+    response.raise_for_status()
+
+    todo = response.json()
+
+    print("Task ID:", todo["id"])
+    print("Task title:", todo["title"])
+    print("Completed:", todo["completed"])
+
+except requests.exception.RequestException as error:
+    print("Something went wrong:", error)
