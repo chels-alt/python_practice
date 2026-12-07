@@ -9,6 +9,9 @@ venv/
 # Environment variables and secrets
 .env
 
+# Local contact data
+11_contact_book/contacts.json
+
 # Editor settings
 .vscode/
 
